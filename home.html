@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        :root {
+    --primary-blue: #0055ff;
+    --text-dark: #333;
+    --text-muted: #666;
+    --bg-light: #f8faff;--bg-gray: #f9f9f9;
+}
+        .hero { 
+    display: flex; 
+    align-items: center; 
+    padding: 80px 10%; 
+    gap: 50px; 
+}
+.sub-title { color: #0055ff; font-weight: bold; font-size: 14px; }
+.hero-content h1 { font-size: 42px; margin: 20px 0; color: var(--text-dark); }
+.hero-content p { color: var(--text-muted); line-height: 1.6; margin-bottom: 30px; }
+.btn-primary { background: #0055ff; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.hero-image img { width: 450px; border-radius: 20px; box-shadow: 20px 20px 60px rgba(0,0,0,0.1); }
+
+/* Features Section (Blue Wrap) */
+.features-wrapper { 
+    background-color: #0055ff; 
+    padding: 80px 10%; 
+    color: white; 
+    text-align: center;
+    clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); /* Creates the slanted look */
+}
+.features-header h2 { font-size: 32px; margin-bottom: 10px; }
+.features-header p { margin-bottom: 50px; opacity: 0.9; }
+
+.features-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.feature-card { 
+    background: white; 
+    color: var(--text-dark); 
+    padding: 30px; 
+    border-radius: 20px; 
+    text-align: left; 
+    transition: transform 0.3s ease;
+}
+.feature-card:hover { transform: translateY(-10px); }
+.icon-box { 
+    background: #eef4ff; 
+    width: 45px; 
+    height: 45px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 12px; 
+    margin-bottom: 20px; 
+    font-size: 20px;
+}
+
+/* Stats Row */
+.stats-overview { 
+    display: flex; 
+    justify-content: center; 
+    gap: 25px; 
+    padding: 60px 0; 
+}
+.stat-mini-card { 
+    background: white; 
+    padding: 25px; 
+    border-radius: 15px; 
+    width: 200px; 
+    text-align: center; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.stat-val { font-size: 28px; font-weight: bold; margin: 10px 0; }
+.badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: bold; }
+.badge.green { background: #e6f9f0; color: #01b574; }
+.badge.blue { background: #eef4ff; color: var(--primary-blue); }
+.badge.orange { background: #fff5eb; color: #ff9933; }
+
+.h2-container { font-family: 'Inter', sans-serif; background: #fff; }
+
+/* Dashboard Top Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 40px;
+}
+
+.assignments-blue-box {
+    background: var(--primary-blue);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.submit-now-btn {
+    width: 100%;
+    padding: 10px;
+    background: white;
+    color: var(--primary-blue);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Stats Banner Overlaying Image */
+.stats-banner {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('campus.jpg');
+    background-size: cover;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Testimonial Section */
+.testimonials { padding: 60px 40px; text-align: center; }
+.testimonial-cards { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+.t-card {
+    background: #f0f4ff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: left;
+    border: 1px solid #e0e7ff;
+}
+
+/* Blue Footer CTA */
+.cta-footer {
+    background: var(--primary-blue);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.get-started-btn {
+    background: white;
+    color: var(--primary-blue);
+    padding: 12px 40px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.faq-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    color: #000;
+}
+
+/* Question Bar Styling */
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Spacing between bars */
+}
+
+.faq-item {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-radius: 20px; /* Highly rounded corners seen in h3.PNG */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* Subtle soft shadow */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-2px);
+}
+
+.question-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Blue Circular Icon */
+.toggle-icon {
+    background-color: #0055ff; /* Signature EduTrack blue */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Simple CSS Arrow Up */
+.arrow-up {
+    width: 0; 
+    height: 0; 
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid white;
+    margin-top: -2px;
+}
+.faq-container {
+    background-color: #f4f7fe; /* Light gray/blue background from h3.PNG */
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+    <main class="landing-page">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="sub-title">The #1 Platform for Modern Schools</span>
+            <h1>Streamline Your School Management</h1>
+            <p>Use our provides an all-in-one solution to manage student data, track academic progress, and enhance communication between teachers, students, and parents.</p>
+            <div class="hero-btns">
+                <a href="dashboard.html" class="btn-primary">Go to Dashboard Now</a>
+                <a href="contact.html" class="enquiry-link">Enquiry &rarr;</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="h1.PNG" alt="Students studying">
+        </div>
+    </section>
+
+    <section class="features-wrapper">
+        <div class="features-header">
+            <h2>Powerful Features</h2>
+            <p>Everything you need to manage your institution effectively</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box">🎓</div>
+                <h3>Student Management</h3>
+                <p>Easily manage student profiles, enrollment, and personal information in one centralized system.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">📖</div>
+                <h3>Course Administration</h3>
+                <p>Create and manage courses, assign instructors, and track curriculum progress effortlessly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">📊</div>
+                <h3>Performance Analytics</h3>
+                <p>Track student performance with detailed analytics and comprehensive reporting tools.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">⏰</div>
+                <h3>Attendance Tracking</h3>
+                <p>Monitor student attendance with real-time tracking and automated notifications.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🛡️</div>
+                <h3>Secure & Reliable</h3>
+                <p>Enterprise-grade security ensures your data is always protected and accessible.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🏆</div>
+                <h3>Grade Management</h3>
+                <p>Streamline grading processes with automated calculations and easy grade distribution.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-overview">
+        <div class="stat-mini-card">
+            <span class="badge green">+2 new</span>
+            <div class="stat-val">6</div>
+            <p>Courses in Progress</p>
+        </div>
+        <div class="stat-mini-card">
+            <span class="badge blue">Total</span>
+            <div class="stat-val">85%</div>
+            <p>Attendance Rate</p>
+        </div>
+        <div class="stat-mini-card">
+            <span class="badge green">+0.2</span>
+            <div class="stat-val">3.8</div>
+            <p>CGPA</p>
+        </div>
+        <div class="stat-mini-card">
+            <span class="badge orange">2 Pending</span>
+            <div class="stat-val">12</div>
+            <p>Completed Tasks</p>
+        </div>
+    </section>
+</main>
+
+<div class="h2-container">
+    <section class="dashboard-grid">
+        <div class="courses-list">
+            <div class="course-mini-card">
+                <h4>Advanced Algorithms</h4>
+                <div class="progress-bar"><div class="fill" style="width: 75%"></div></div>
+                <span>75%</span>
+            </div>
+            </div>
+
+        <div class="schedule-widget">
+            <h3>Today's Schedule</h3>
+            <div class="event green">
+                <p>09:00 AM - 10:30 AM</p>
+                <strong>UI Design Workshop</strong>
+            </div>
+            </div>
+
+        <div class="assignments-blue-box">
+            <h3>Assignments Due</h3>
+            <div class="alert-item">
+                <p>Algorithm Analysis Report</p>
+                <span class="badge red">High</span>
+            </div>
+            <button class="submit-now-btn">SUBMIT NOW</button>
+        </div>
+    </section>
+
+    <section class="performance-section">
+        <img src="h2.PNG" alt="home">
+        <div class="graph-placeholder">
+            </div>
+    </section>
+
+    <section class="stats-banner">
+        <div class="stat-item"><strong>10K+</strong> Active Students</div>
+        <div class="stat-item"><strong>500+</strong> Institutions</div>
+        <div class="stat-item"><strong>98%</strong> Satisfaction Rate</div>
+        <div class="stat-item"><strong>24/7</strong> Support</div>
+    </section>
+
+    <section class="testimonials">
+        <h3>What Our Users Say</h3>
+        <div class="testimonial-cards">
+            <div class="t-card blue-tint">
+                <img src="s1.PNG" alt="card">
+                <p>"EduManage has transformed how we handle student data..."</p>
+                <strong>Dr. Sarah Johnson</strong>
+            </div>
+
+            <div class="t-card blue-tint">
+                <img src="s2.PNG" alt="card">
+                <p>"EduManage has transformed how we handle student data..."</p>
+                <strong>Dr. Sarah Johnson</strong>
+            </div>
+
+            <div class="t-card blue-tint">
+                <img src="s3.PNG" alt="card">
+                <p>"EduManage has transformed how we handle student data..."</p>
+                <strong>Dr. Sarah Johnson</strong>
+            </div>
+            </div>
+    </section>
+
+    <footer class="cta-footer">
+        <h2>Ready to Transform Your Institution?</h2>
+        <p>Join thousands of institutions already using EduManage.</p>
+        <button class="get-started-btn">Get started</button>
+    </footer>
+</div>
+
+<section class="faq-container">
+    <h2 class="faq-title">FAQ</h2>
+
+    <div class="faq-list">
+        <div class="faq-item">
+            <span class="question-text">Q1. What is EduTrack?</span>
+            <button class="toggle-icon">
+                <span class="arrow-up"></span>
+            </button>
+        </div>
+
+        <div class="faq-item">
+            <span class="question-text">Q2. Who can use EduTrack?</span>
+            <button class="toggle-icon">
+                <span class="arrow-up"></span>
+            </button>
+        </div>
+
+        <div class="faq-item">
+            <span class="question-text">Q3. Is EduTrack cloud-based?</span>
+            <button class="toggle-icon">
+                <span class="arrow-up"></span>
+            </button>
+        </div>
+
+        <div class="faq-item">
+            <span class="question-text">Q4. Can I track attendance and grades online?</span>
+            <button class="toggle-icon">
+                <span class="arrow-up"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+     <div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

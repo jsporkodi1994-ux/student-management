@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --dark-blue: #1a2233;
+    --primary-blue: #0055ff;
+    --bg-gray: #f9f9f9;
+    --green-paid: #4ade80;
+    --text-muted: #888;
+}
+
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg-gray); padding: 20px; }
+
+/* Header and Search */
+.finance-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+.search-box input { padding: 12px 20px; border-radius: 20px; border: 1px solid #ddd; width: 300px; }
+
+/* Summary Row */
+.summary-row { display: flex; gap: 20px; margin-bottom: 40px; }
+.card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); flex: 1; }
+
+/* Outstanding Card (Dark Theme) */
+.outstanding-card { background: var(--dark-blue); color: white; }
+.outstanding-card .label { font-size: 14px; opacity: 0.7; }
+.outstanding-card .amount { font-size: 36px; margin: 10px 0; font-weight: bold; }
+.outstanding-card .due-date { font-size: 12px; color: var(--text-muted); margin-bottom: 25px; }
+.stat-line { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #343d4e; font-size: 14px; }
+.stat-line .paid { color: var(--green-paid); }
+
+/* Chart Card */
+.chart-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.calendar-select select { padding: 5px; border-radius: 5px; border: 1px solid #ddd; }
+.line-graph-placeholder { display: flex; height: 150px; }
+.y-axis { display: flex; flex-direction: column; justify-content: space-between; color: var(--text-muted); font-size: 12px; padding-right: 10px; }
+.graph-area { flex: 1; position: relative; display: flex; flex-direction: column; }
+.line-svg { width: 100%; height: 100%; }
+.x-axis { display: flex; justify-content: space-between; margin-top: 10px; color: var(--text-muted); font-size: 12px; }
+
+/* Transaction Table */
+.transactions-section { margin-top: 20px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.download-btn { background: none; border: 1px solid #ddd; padding: 8px 15px; border-radius: 20px; cursor: pointer; color: #444; font-size: 13px; }
+
+.table-header { display: grid; grid-template-columns: 1.5fr 3fr 1fr 1.5fr; background: #eee; padding: 12px 20px; border-radius: 10px; color: #666; font-size: 14px; margin-bottom: 10px; }
+.transaction-row { display: grid; grid-template-columns: 1.5fr 3fr 1fr 1.5fr; background: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 10px; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+
+.status-badge.paid { background: var(--green-paid); color: #111; padding: 4px 15px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+.row-amount { font-weight: bold; color: #333; }
+ .nav-item {
+    display: block;
+    padding: 15px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+.nav-item.active { background: #0055ff; color: white; }
+.sidebar { width: 260px; background: white; padding: 40px 20px; display: flex; flex-direction: column; }
+    .brand { color: #0055ff; margin-bottom: 50px; }
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+ <aside class="sidebar">
+        <h2 class="brand">Edu Track</h2>
+        <nav class="side-nav">
+            <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+            <a href="course.html" class="nav-item"><span>🎓</span> My Courses</a>
+            <a href="sessions.html" class="nav-item "><span>📅</span> Schedule</a>
+            <a href="attendance.html" class="nav-item "><span>📝</span> Attendance</a>
+            <a href="assignment.html" class="nav-item "><span>📁</span> Assignments</a>
+            <a href="finance.html" class="nav-item active"><span>💰</span> Finance Details</a>
+             <a href="exams.html" class="nav-item"><span>📝</span> Exam and Grades</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img src="avatar.jpg" alt="User">
+                <div>
+                    <p class="user-name">Mikejohn</p>
+                    <p class="user-email">Mike@gmail.com</p>
+                </div>
+            </div>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </aside>
+
+    <div class="finance-container">
+    <header class="finance-header">
+        <div class="header-text">
+            <h1>Financial Transaction Details</h1>
+            <p>Here's what's happening with your Financial year.</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search Information">
+        </div>
+    </header>
+
+    <div class="summary-row">
+        <div class="card outstanding-card">
+            <p class="label">Total Outstanding</p>
+            <h2 class="amount">$1,250.00</h2>
+            <p class="due-date">Due by: Nov 15, 2024</p>
+            <div class="card-footer-stats">
+                <div class="stat-line">
+                    <span>Total Semester Fee</span>
+                    <span>$5,000.00</span>
+                </div>
+                <div class="stat-line">
+                    <span>Paid Amount</span>
+                    <span class="paid">-$3,750.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card chart-card">
+            <div class="chart-header">
+                <h3>Total : 50,000</h3>
+                <div class="calendar-select">
+                    <label>Choose Calendar</label>
+                    <select><option>2024 - 2025</option></select>
+                </div>
+            </div>
+            <div class="line-graph-placeholder">
+                <div class="y-axis"><span>50k</span><span>30k</span><span>3k</span><span>2k</span><span>1k</span></div>
+                <div class="graph-area">
+                    <svg viewBox="0 0 400 100" class="line-svg">
+                        <polyline fill="none" stroke="#0055ff" stroke-width="3" points="0,80 50,70 100,30 150,60 200,35 250,50 300,70 350,30 400,50" />
+                    </svg>
+                    <div class="x-axis"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="transactions-section">
+        <div class="section-header">
+            <h3>Recent Transactions</h3>
+            <button class="download-btn">Download Statements 📥</button>
+        </div>
+        
+        <div class="transaction-table">
+            <div class="table-header">
+                <span>Date</span>
+                <span>Description</span>
+                <span>Status</span>
+                <span>Amount</span>
+            </div>
+            
+            <div class="transaction-row">
+                <span>Oct 01, 2024</span>
+                <span>Tuition Fee - Installment 2</span>
+                <span><span class="status-badge paid">paid</span></span>
+                <span class="row-amount">$1,250.00</span>
+            </div>
+
+            <div class="transaction-row">
+                <span>Sep 15, 2024</span>
+                <span>Library Fine - Late Return</span>
+                <span><span class="status-badge paid">paid</span></span>
+                <span class="row-amount">$15.00</span>
+            </div>
+        </div>
+    </section>
+</div>
+<div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

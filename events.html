@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .events-container { display: flex; gap: 20px; padding: 50px 10%; }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 2; }
+.event-card { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.calendar-sidebar { flex: 1; background: #0055ff; color: white; border-radius: 15px; padding: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <section class="events-container">
+    <div class="event-grid">
+        <div class="event-card">
+            <img src="sci.PNG" alt="Exhibition">
+            <div class="card-text">
+                <h4>Science Exhibition 2025</h4>
+                <p>March 14, 2025</p>
+                <p>10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+         <div class="event-card">
+            <img src="sci2.PNG" alt="Exhibition">
+            <div class="card-text">
+                <h4>Science Exhibition 2025</h4>
+                <p>March 14, 2025</p>
+                <p>10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+         <div class="event-card">
+            <img src="sci3.PNG" alt="Exhibition">
+            <div class="card-text">
+                <h4>Science Exhibition 2025</h4>
+                <p>March 14, 2025</p>
+                <p>10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+         <div class="event-card">
+            <img src="sci4.PNG" alt="Exhibition">
+            <div class="card-text">
+                <h4>Science Exhibition 2025</h4>
+                <p>March 14, 2025</p>
+                <p>10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+    </div>
+    <div class="calendar-sidebar">
+        <div class="blue-calendar">
+            <img src="cal.PNG" alt="calender">
+            <button class="view-events">View All Events</button>
+        </div>
+    </div>
+</section>
+<div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

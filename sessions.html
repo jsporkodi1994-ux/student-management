@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7fe; margin: 0; }
+
+.dashboard-container { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ddd;
+}
+.brand-name { color: #0055ff; margin-bottom: 40px; }
+.nav-item {
+    display: block;
+    padding: 15px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+.nav-item.active { background: #0055ff; color: white; }
+
+/* Main Content */
+.main-content { flex: 1; padding: 30px; }
+
+/* Date Selector */
+.date-selector { display: flex; gap: 15px; margin-bottom: 30px; justify-content: space-around; }
+.date-card {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    min-width: 80px;
+}
+.date-card.active { background: #0055ff; color: white; }
+.date-card span { font-size: 24px; font-weight: bold; }
+
+/* Schedule Bar */
+.schedule-bar {
+    background: #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+/* Sessions Grid */
+.sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+.session-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-top: 4px solid #0055ff;
+}
+.session-card .time { color: #0055ff; font-weight: bold; }
+.attendees { display: flex; align-items: center; margin-top: 15px; }
+.attendees img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid white; margin-right: -10px; }
+.attendees .more { background: #eee; border-radius: 50%; padding: 5px; font-size: 10px; margin-left: 15px; }
+
+/* Logout */
+.logout-btn {
+    background: #0055ff;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="dashboard-container">
+    <aside class="sidebar">
+        <h2 class="brand-name">Edu Track</h2>
+        <nav class="side-nav">
+            <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+            <a href="course.html" class="nav-item"><span>🎓</span> My Courses</a>
+            <a href="sessions.html" class="nav-item active"><span>📅</span> Schedule</a>
+            <a href="attendance.html" class="nav-item"><span>📝</span> Attendance</a>
+            <a href="assignment.html" class="nav-item"><span>📁</span> Assignments</a>
+            <a href="finance.html" class="nav-item"><span>💰</span> Finance Details</a>
+            <a href="exams.html" class="nav-item"><span>📝</span> Exam and Grades</a>
+        </nav>
+        <div class="user-profile">
+            <img src="s3.PNG" alt="User" class="avatar">
+            <div class="user-info">
+                <p class="name">Mikejohn</p>
+                <p class="email">Mike@gmail.com</p>
+            </div>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="date-selector">
+            <div class="date-card active">
+                <p>Mon</p>
+                <span>04</span>
+            </div>
+            <div class="date-card"><p>Tue</p><span>05</span></div>
+            <div class="date-card"><p>Wed</p><span>06</span></div>
+            <div class="date-card"><p>Thu</p><span>07</span></div>
+            <div class="date-card"><p>Fri</p><span>08</span></div>
+            <div class="date-card"><p>Sat</p><span>09</span></div>
+            <div class="date-card"><p>Sun</p><span>10</span></div>
+        </header>
+
+        <section class="schedule-bar">
+            <div class="schedule-title">
+                <h2>Schedule</h2>
+                <p>Dec, 04, 12, 2025. <strong>Today</strong></p>
+            </div>
+            <div class="schedule-info">
+                <h2>Monday</h2>
+                <p>8 Sessions</p>
+            </div>
+            <div class="calendar-dropdown">
+                <label>Choose Calendar</label>
+                <select><option>2024 - 2025</option></select>
+            </div>
+        </section>
+
+        <div class="sessions-grid">
+            <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+             <div class="session-card">
+                <p class="time">10:00 AM - 11:30 AM</p>
+                <h3>UX Research Methods</h3>
+                <p class="mentor">Live Workshop with Mentor 💬</p>
+                <div class="attendees">
+                    <img src="s1.PNG" alt="user">
+                    <img src="s2.PNG" alt="user">
+                    <img src="s3.PNG" alt="user">
+                    <span class="more">+2</span>
+                </div>
+            </div>
+            </div>
+    </main>
+</div>
+<div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

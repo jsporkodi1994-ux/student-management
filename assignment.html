@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+    --bg-gray: #f9f9f9;
+    --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    --text-main: #333;
+    --text-sub: #888;
+    --green: #4ade80;
+    --red: #ff3b30;
+    --yellow: #facc15;
+}
+
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg-gray); padding: 20px; }
+
+/* Layout */
+.assignment-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+.search-box input { padding: 12px 20px; border-radius: 20px; border: 1px solid #ddd; width: 300px; }
+
+.content-layout { display: flex; gap: 25px; }
+.cards-grid { flex: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Card Styles */
+.assignment-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 15px;
+}
+.badge.red { background: var(--red); }
+.badge.yellow { background: var(--yellow); color: #333; }
+.badge.green { background: var(--green); }
+
+.subtext { color: var(--text-sub); font-size: 14px; margin-top: 5px; }
+
+/* Footer Elements */
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.btn-black { background: black; color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; }
+.btn-gray { background: #e5e7eb; border: none; padding: 8px 20px; border-radius: 8px; color: #666; }
+
+/* Reports Panel */
+.reports-panel {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+.report-title { color: var(--red); margin-bottom: 20px; }
+
+/* Simple Donut Placeholder */
+.donut-chart {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 10px solid var(--green); /* Simplified for CSS only */
+    border-top-color: var(--red);
+    border-right-color: var(--yellow);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.donut-chart p { font-size: 10px; margin: 0; color: #666; }
+
+/* Progress Bars */
+.progress-bar { height: 8px; background: #eee; border-radius: 4px; margin-top: 5px; margin-bottom: 15px; overflow: hidden; }
+.bar.green { background: var(--green); }
+.bar.red { background: var(--red); }
+.bar.yellow { background: var(--yellow); }
+
+.stat-info { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; }
+
+.bar-chart-visual { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-top: 20px; }
+.visual-bar { width: 30px; border-radius: 8px; }
+ .nav-item {
+    display: block;
+    padding: 15px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+.nav-item.active { background: #0055ff; color: white; }
+.sidebar { width: 260px; background: white; padding: 40px 20px; display: flex; flex-direction: column; }
+    .brand { color: #0055ff; margin-bottom: 50px; }
+    </style>
+</head>
+<body>
+      <div id="header-placeholder"></div>
+
+       <aside class="sidebar">
+        <h2 class="brand">Edu Track</h2>
+        <nav class="side-nav">
+            <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+            <a href="course.html" class="nav-item"><span>🎓</span> My Courses</a>
+            <a href="sessions.html" class="nav-item "><span>📅</span> Schedule</a>
+            <a href="attendance.html" class="nav-item "><span>📝</span> Attendance</a>
+            <a href="assignment.html" class="nav-item active"><span>📁</span> Assignments</a>
+            <a href="finance.html" class="nav-item"><span>💰</span> Finance Details</a>
+             <a href="exams.html" class="nav-item"><span>📝</span> Exam and Grades</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img src="avatar.jpg" alt="User">
+                <div>
+                    <p class="user-name">Mikejohn</p>
+                    <p class="user-email">Mike@gmail.com</p>
+                </div>
+            </div>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </aside>
+    
+    <div class="assignments-container">
+    <header class="assignment-header">
+        <div class="header-text">
+            <h1>Assignments Details Overview</h1>
+            <p>Here's what's happening with your Assignments today.</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search Information">
+        </div>
+    </header>
+
+    <div class="content-layout">
+        <main class="cards-grid">
+            <div class="assignment-card">
+                <span class="badge red">Due Tomorrow</span>
+                <h3>Calculus Problem Set 4</h3>
+                <p class="subtext">Mathematics • Mr. Smith</p>
+                <div class="collaborators">
+                    <img src="avatar1.png" alt="user">
+                    <img src="avatar2.png" alt="user">
+                    <span>+2 classmates working</span>
+                </div>
+                <div class="card-footer">
+                    <span class="time">11:59 PM</span>
+                    <button class="btn-black">Submit</button>
+                </div>
+            </div>
+
+            <div class="assignment-card">
+                <span class="badge yellow">Due in 3 Days</span>
+                <h3>Modern History Essay</h3>
+                <p class="subtext">History • Ms. Davis</p>
+                <p class="collab-text">+2 classmates working</p>
+                <div class="card-footer">
+                    <span class="file-type">📄 PDF Required</span>
+                    <button class="btn-gray">Continue</button>
+                </div>
+            </div>
+
+            <div class="assignment-card submitted">
+                <div class="status-top">
+                    <span class="badge green">Submitted</span>
+                    <span class="check-icon">✔</span>
+                </div>
+                <h3>Physics Lab Report</h3>
+                <p class="subtext">Physics • Dr. Brown</p>
+                <div class="file-attachment">
+                    <img src="word-icon.png" alt="word">
+                    <span>lab_report_final.docx</span>
+                </div>
+            </div>
+
+            <div class="assignment-card submitted">
+                <div class="status-top">
+                    <span class="badge green">Submitted</span>
+                    <span class="check-icon">✔</span>
+                </div>
+                <h3>Physics Lab Report</h3>
+                <p class="subtext">Physics • Dr. Brown</p>
+                <div class="file-attachment">
+                    <img src="word-icon.png" alt="word">
+                    <span>lab_report_final.docx</span>
+                </div>
+                <div class="card-footer">
+                    <span class="date">📅 Oct 24</span>
+                    <span class="grading">Grading...</span>
+                </div>
+            </div>
+        </main>
+
+        <aside class="reports-panel">
+            <h3 class="report-title">Reports</h3>
+            <div class="donut-chart">
+                <div class="inner-circle">
+                    <p>Assignment</p>
+                    <p>Percentage</p>
+                </div>
+            </div>
+            
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <div class="stat-info"><span>Submitted Percentage</span><span>70%</span></div>
+                    <div class="progress-bar"><div class="bar green" style="width: 70%"></div></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-info"><span>Due Previous Week Percentage</span><span>15%</span></div>
+                    <div class="progress-bar"><div class="bar red" style="width: 15%"></div></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-info"><span>Today Pending Percentage</span><span>15%</span></div>
+                    <div class="progress-bar"><div class="bar yellow" style="width: 15%"></div></div>
+                </div>
+            </div>
+
+            <div class="bar-chart-visual">
+                <div class="visual-bar green" style="height: 100px;"></div>
+                <div class="visual-bar red" style="height: 80px;"></div>
+                <div class="visual-bar yellow" style="height: 60px;"></div>
+            </div>
+        </aside>
+    </div>
+</div>
+<div id="footer-placeholder"></div>
+    <script>
+        function includeHTML(file, targetId) {
+            fetch(file)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById(targetId).innerHTML=data;
+            })
+            .catch(error => console.error('Error loading HTML:', error));
+        }
+        includeHTML('header.html','header-placeholder');
+        includeHTML('footer.html','footer-placeholder');
+    </script>
+</body>
+</html>

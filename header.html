@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .top-bar {
+    background-color: #0033cc;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 18px;
+}
+.nav-bar {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    padding: 10px 5%;
+    justify-content: space-between;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+.register-btn {
+    background-color: #0055ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.user-dropdown {
+    background-color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 15px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+}
+
+.notif-popup {
+    display: none; /* Hidden initially */
+    position: fixed;
+    top: 80px; /* Positioned below the header */
+    right: 40px;
+    width: 600px;
+    background-color: #0055ff; /* Signature blue from not.PNG */
+    color: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+}
+
+.notif-popup.show {
+    display: block; /* Shown when toggled */
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Text Styling from not.PNG */
+.notif-section {
+    margin-bottom: 20px;
+}
+
+.notif-title {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.notif-body {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Close Button */
+.close-notif {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+    <header class="main-header">
+    <div class="top-bar">
+        <p>Comprehensive student management system</p>
+    </div>
+    <nav class="nav-bar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="course.html">Course</a></li>
+            <li><a href="sessions.html">Sessions</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+       <div class="nav-right">
+            <button class="icon-btn">🔔</button>
+            <a href="contact.html" class="icon-btn">🌐</a>
+            <div class="user-dropdown">
+                <img src="user-avatar.jpg" alt="Ravi" class="avatar">
+                <span class="username">Ravi</span>
+                <span class="dropdown-arrow">▼</span>
+            </div>
+        </div>
+    </nav>
+</header>
+<div class="notif-popup" id="notifBox">
+    <button class="close-notif" id="closeNotif">&times;</button>
+    
+    <div class="notif-section">
+        <p class="notif-title">Attendance Alert:</p>
+        <p class="notif-body">"Your attendance has fallen below 75%. Please attend upcoming classes regularly."</p>
+    </div>
+    
+    <div class="notif-section">
+        <p class="notif-title">Event Notification:</p>
+        <p class="notif-body">"Cultural Fest 2025 registrations are now open! Join before Nov 10th."</p>
+    </div>
+</div>
+<script>
+    const notifIcon = document.getElementById('notifIcon');
+const notifBox = document.getElementById('notifBox');
+const closeBtn = document.getElementById('closeNotif');
+
+// Toggle notification when clicking the bell icon
+notifIcon.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevents immediate closing
+    notifBox.classList.toggle('show');
+});
+
+// Close when clicking the 'X'
+closeBtn.addEventListener('click', () => {
+    notifBox.classList.remove('show');
+});
+
+// Close when clicking anywhere else on the screen
+document.addEventListener('click', (event) => {
+    if (!notifBox.contains(event.target) && event.target !== notifIcon) {
+        notifBox.classList.remove('show');
+    }
+});
+</script>
+</body>
+</html>
